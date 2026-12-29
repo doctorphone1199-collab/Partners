@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بوابة وكلاء 1XBET | مصمم لافتات البروموكود</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&family=Orbitron:wght@700;900&family=Oswald:wght@600;700&family=Poppins:wght@600;700;800&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.32) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(14, 165, 233, 0.30) 0%, transparent 48%),
+                linear-gradient(180deg, #0b3b8c 0%, #0e4da4 48%, #082d6b 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Floating slightly blurred recognizable casino/1X background items */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-16px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+        }
+        .ambient-item {
+            position: absolute;
+            filter: blur(1.4px);
+            opacity: 0.34;
+            animation: floatSlow 9s ease-in-out infinite;
+            user-select: none;
+        }
+        .ambient-item.coin-1x {
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7, #1d4ed8);
+            border: 2px solid rgba(186, 230, 253, 0.75);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        .ambient-bokeh {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.55) 0%, transparent 70%);
+            filter: blur(4px);
+        }
+        header, section, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+        .ltr-brand {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+        }
+        /* Spinning glowing 3D 1X badge in header */
+        /* Glassmorphic card effect */
+        .glass-neon {
+            background: rgba(10, 28, 56, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 10, 30, 0.45);
+        }
+        .glass-neon-soft {
+            background: rgba(10, 28, 56, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 4px 20px rgba(0, 10, 30, 0.35);
+        }
+        @keyframes spin3dGlow {
+            0% {
+                transform: perspective(200px) rotateY(0deg);
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.8), 0 0 24px rgba(14, 165, 233, 0.4);
+            }
+            50% {
+                transform: perspective(200px) rotateY(180deg);
+                box-shadow: 0 0 20px rgba(125, 211, 252, 1), 0 0 36px rgba(37, 99, 235, 0.8);
+            }
+            100% {
+                transform: perspective(200px) rotateY(360deg);
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.8), 0 0 24px rgba(14, 165, 233, 0.4);
+            }
+        }
+        .badge-1x-spin {
+            background: linear-gradient(135deg, #38bdf8, #0284c7, #1d4ed8);
+            animation: spin3dGlow 4s linear infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Fire-flame animated 1X text (no box) for About section */
+        @keyframes flameTextPulse {
+            0%, 100% {
+                text-shadow: 0 0 8px #fde047, 0 -3px 14px #f97316, 0 -7px 22px #ef4444, 0 -10px 28px #b91c1c;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                text-shadow: 0 0 12px #fef08a, 0 -5px 18px #fb923c, 0 -9px 26px #dc2626, 0 -14px 36px #991b1b;
+                transform: translateY(-1.5px) scale(1.06);
+            }
+        }
+        .flame-1x-text {
+            display: inline-block;
+            font-weight: 900;
+            font-size: 1.65rem;
+            line-height: 1;
+            color: #ffffff;
+            animation: flameTextPulse 1.3s ease-in-out infinite;
+            filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.75));
+        }
+        /* Animated spinning golden coin emoji */
+        @keyframes coinSpin {
+            0% { transform: perspective(120px) rotateY(0deg); filter: drop-shadow(0 0 4px rgba(250,204,21,0.5)); }
+            50% { transform: perspective(120px) rotateY(180deg); filter: drop-shadow(0 0 10px rgba(253,224,71,0.95)); }
+            100% { transform: perspective(120px) rotateY(360deg); filter: drop-shadow(0 0 4px rgba(250,204,21,0.5)); }
+        }
+        .coin-spin-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: coinSpin 3.2s linear infinite;
+            vertical-align: middle;
+        }
+        /* Subtle pointing nudge for 1X ball + hand icon */
+        @keyframes nudgeLeft {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-3px); }
+        }
+        .nudge-left {
+            animation: nudgeLeft 1.2s ease-in-out infinite;
+        }
+        /* Glassmorphic translucent neon blue box effect */
+        .glass-neon {
+            background: linear-gradient(135deg, rgba(0, 120, 255, 0.22) 0%, rgba(0, 38, 112, 0.36) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(103, 232, 249, 0.35);
+            box-shadow: 0 8px 32px rgba(0, 14, 52, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+        .glass-neon-soft {
+            background: linear-gradient(135deg, rgba(0, 132, 255, 0.16) 0%, rgba(0, 34, 98, 0.28) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            box-shadow: 0 4px 20px rgba(0, 18, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .cat-pill.active {
+            background: linear-gradient(90deg, #0284c7, #2563eb);
+            color: #ffffff;
+            border-color: rgba(125, 211, 252, 0.7);
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.45);
+        }
+        .cat-pill.vip {
+            background: linear-gradient(90deg, rgba(180,83,9,0.35), rgba(217,119,6,0.25));
+            border-color: rgba(251, 191, 36, 0.65);
+            color: #fde68a;
+        }
+        .cat-pill.vip.active {
+            background: linear-gradient(90deg, #d97706, #b45309);
+            color: #fffbeb;
+            box-shadow: 0 4px 18px rgba(245, 158, 11, 0.5);
+        }
+    </style>
+    <script>
+        // Defined early so the hero <img> onerror handler never throws ReferenceError
+        function handleHeroImageError(img) {
+            img.classList.add('hidden');
+            const fallback = document.getElementById('heroFallback');
+            if (fallback) fallback.classList.remove('hidden');
+        }
+        function loadManualHero(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = document.getElementById('heroBannerImg');
+                const fallback = document.getElementById('heroFallback');
+                if (img) {
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                }
+                if (fallback) fallback.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</head>
+<body>
+    <!-- ========================================== -->
+    <!-- AMBIENT FLOATING 1X & CASINO BACKGROUND    -->
+    <!-- ========================================== -->
+    <div class="ambient-bg" aria-hidden="true">
+        <!-- Soft glowing cyan bokeh spots -->
+        <div class="ambient-bokeh" style="width:180px;height:180px;top:6%;left:8%;opacity:0.4;"></div>
+        <div class="ambient-bokeh" style="width:220px;height:220px;top:42%;right:4%;opacity:0.35;"></div>
+        <div class="ambient-bokeh" style="width:160px;height:160px;bottom:10%;left:18%;opacity:0.38;"></div>
+
+        <!-- 1X Coins -->
+        <div class="ambient-item coin-1x ltr-brand" style="top:12%;right:6%;--rot:-12deg;animation-delay:0s;">1X</div>
+        <div class="ambient-item coin-1x ltr-brand" style="top:38%;left:3%;--rot:14deg;animation-delay:1.8s;width:46px;height:46px;font-size:13px;">1X</div>
+        <div class="ambient-item coin-1x ltr-brand" style="top:68%;right:5%;--rot:-8deg;animation-delay:3.2s;width:50px;height:50px;font-size:14px;">1X</div>
+        <div class="ambient-item coin-1x ltr-brand" style="bottom:12%;left:7%;--rot:18deg;animation-delay:2.5s;width:42px;height:42px;font-size:12px;">1X</div>
+
+        <!-- Recognizable Casino & Game Icons (slightly blurred) -->
+        <div class="ambient-item text-5xl" style="top:18%;left:4%;--rot:-15deg;animation-delay:0.8s;">🍒</div>
+        <div class="ambient-item text-5xl" style="top:24%;right:12%;--rot:16deg;animation-delay:2.1s;">🍉</div>
+        <div class="ambient-item text-4xl" style="top:54%;left:6%;--rot:-10deg;animation-delay:1.4s;">🍋</div>
+        <div class="ambient-item text-5xl" style="top:52%;right:8%;--rot:12deg;animation-delay:3.6s;">🎰</div>
+        <div class="ambient-item text-4xl" style="bottom:26%;left:10%;--rot:-8deg;animation-delay:0.5s;">7️⃣</div>
+        <div class="ambient-item text-4xl" style="bottom:16%;right:12%;--rot:20deg;animation-delay:2.9s;">✈️</div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. TRANSPARENT FLOATING HEADER             -->
+    <!-- ========================================== -->
+    <header class="w-full sticky top-0 z-40 px-4 md:px-8 pt-3">
+        <div class="max-w-[1480px] mx-auto glass-neon rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+            <!-- Boxed Brand Title -->
+            <div class="flex items-center gap-2.5 bg-[#041d4a]/75 border border-sky-400/50 rounded-xl px-3 py-1.5 shadow-lg">
+                <div class="badge-1x-spin w-8 h-8 rounded-lg flex items-center justify-center font-black text-white text-sm ltr-brand shrink-0">
+                    1X
+                </div>
+                <div class="leading-tight">
+                    <div class="text-xs md:text-sm font-black text-white">بوابة وكلاء <span class="ltr-brand text-sky-400">1XBET</span></div>
+                    <div class="text-[10px] font-bold text-sky-200/90">مصمم لافتات البروموكود</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#about" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-sky-400/40 text-sky-400 hover:text-sky-300 font-extrabold text-xs transition whitespace-nowrap">
+                    نبذة عني
+                </a>
+                <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs shadow-lg transition whitespace-nowrap ltr-brand">
+                    Manager Dragon Panel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO BANNER SECTION                     -->
+    <!-- ========================================== -->
+    <section class="max-w-[1480px] mx-auto px-4 md:px-8 pt-4">
+        <div class="relative rounded-3xl overflow-hidden glass-neon shadow-2xl">
+            <img id="heroBannerImg" src="Gemini_Generated_Image_9ec031e74477d875_3.jpeg" alt="1XBET Partners Hero"
+                 class="w-full h-auto max-h-[420px] object-cover block"
+                 onerror="handleHeroImageError(this)" />
+            <!-- Clickable overlay for "BECOME OUR PARTNER" -->
+            <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+               title="تواصل مع المدير دراجون - BECOME OUR PARTNER"
+               class="absolute bottom-[10%] left-[4%] w-[36%] h-[22%] z-10 cursor-pointer rounded-xl hover:bg-sky-400/10 transition">
+            </a>
+
+            <!-- Fallback if image isn't in same folder -->
+            <div id="heroFallback" class="hidden p-8 md:p-14 text-center space-y-4 bg-gradient-to-br from-[#03428c] via-[#075bb5] to-[#022a5c]">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold">
+                    <span class="ltr-brand font-black text-white">1XBET</span> PARTNERS
+                </div>
+                <h1 class="text-2xl md:text-4xl font-black text-white leading-snug">
+                    بوابة وكلاء <span class="ltr-brand text-sky-300">1XBET</span> الاحترافية
+                </h1>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-blue-600 text-white font-black text-sm shadow-lg hover:scale-105 transition ltr-brand">
+                        BECOME OUR PARTNER
+                    </a>
+                    <label class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-sky-300/40 text-sky-100 text-xs font-bold cursor-pointer transition">
+                        رفع صورة الواجهة يدوياً
+                        <input type="file" accept="image/*" class="hidden" onchange="loadManualHero(this)" />
+                    </label>
+                </div>
+            </div>
+        <!-- Portal Description (Two Balanced Lines) -->
+        <div class="mt-4 glass-neon-soft rounded-2xl px-5 py-3.5 text-center">
+            <p class="text-xs sm:text-sm md:text-base font-bold text-sky-50 leading-relaxed">
+                بوابة مخصصة لوكلاء <span class="ltr-brand text-sky-300 font-black">1XBET</span> لإضافة البروموكود تلقائياً وتحميل الصور بجودة عالية بدون برامج مونتاج.
+                <br />
+                اختر القالب، اكتب رمزك، وحمّل الصورة فوراً.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MAIN GALLERY SECTION                       -->
+    <!-- ========================================== -->
+    <main class="max-w-[1480px] mx-auto px-4 md:px-8 py-6 space-y-6">
+        <!-- Search, Admin Controls & Categories Bar -->
+        <div class="glass-neon rounded-3xl p-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
+                <button onclick="setCategory('all')" data-cat="all" class="cat-pill active inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-sky-400/30 bg-white/5 text-sky-100 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    الكل
+                </button>
+                <button onclick="setCategory('sports-bonuses')" data-cat="sports-bonuses" class="cat-pill inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-sky-400/30 bg-white/5 text-sky-100 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    مكافآت الرياضة
+                </button>
+                <button onclick="setCategory('sports-events')" data-cat="sports-events" class="cat-pill inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-sky-400/30 bg-white/5 text-sky-100 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="12 7 15.8 9.8 14.4 14.2 9.6 14.2 8.2 9.8 12 7"/></svg>
+                    الأحداث الرياضية المهمة
+                </button>
+                <button onclick="setCategory('casino')" data-cat="casino" class="cat-pill inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-sky-400/30 bg-white/5 text-sky-100 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                    الكازينو والألعاب
+                </button>
+                <button onclick="setCategory('vip')" data-cat="vip" class="cat-pill vip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20v2H2v-2Zm1.5-11L8 12l4-7 4 7 4.5-5L22 16H2L3.5 7Z"/></svg>
+                    لافتات مميزة VIP
+                </button>
+            </div>
+            <div class="flex items-center gap-2 w-full lg:w-auto justify-center">
+                <input id="searchInput" type="text" placeholder="ابحث عن لافتة..." oninput="renderBanners()"
+                       class="flex-1 lg:w-52 px-4 py-1.5 rounded-full bg-[#071630] border border-sky-400/30 text-white text-xs focus:outline-none focus:border-sky-300" />
+                <span id="countBadge" class="px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] font-bold whitespace-nowrap">0 لافتة</span>
+                <button id="adminAddBtn" onclick="openManagerModal()" class="px-3.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold shadow transition whitespace-nowrap">
+                    + إضافة لافتة
+                </button>
+                <button id="exportAgentsBtn" onclick="exportAgentsVersion()" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition whitespace-nowrap" title="تصدير ملف جاهز للوكلاء يحتوي على كل اللافتات بدون أزرار الإدارة">
+                    ⬇️ تصدير نسخة الوكلاء
+                </button>
+            </div>
+        </div>
+
+        <!-- Banners Grid -->
+        <div id="bannersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="glass-neon-soft rounded-3xl p-10 text-center space-y-3">
+            <div class="text-sky-300/80 text-sm font-bold">لا توجد لافتات في هذا القسم حالياً</div>
+            <p class="text-xs text-sky-200/70">اضغط على زر الإضافة لرفع أول لافتة ترويجية</p>
+            <button id="emptyAddBtn" onclick="openManagerModal()" class="px-5 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold shadow-lg transition">
+                + رفع أول لافتة
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- ABOUT SECTION (نبذة عني)                   -->
+    <!-- ========================================== -->
+    <section id="about" class="max-w-[1480px] mx-auto px-4 md:px-8 pb-10">
+        <div class="glass-neon rounded-3xl p-6 md:p-10 text-center space-y-5 relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-extrabold">
+                نبذة عني
+            </div>
+            <h2 class="text-lg md:text-2xl font-black text-white leading-relaxed flex flex-wrap items-center justify-center gap-2">
+                <span class="flame-1x-text ltr-brand">1X</span>
+                <span>مرحباً بك، أنا <span class="text-sky-300">دراجون</span> مدير التسويق بالعمولة في <span class="ltr-brand text-sky-400">1xBet</span></span>
+            </h2>
+            <p class="text-xs md:text-sm font-semibold text-sky-100/90 max-w-2xl mx-auto leading-relaxed">
+                إذا كنت تملك قناة على تيليجرام لتقديم النصائح أو التوقعات، فهذه فرصتك لكسب أموال حقيقية
+                <span class="coin-spin-icon mx-1">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">$</text>
+                    </svg>
+                </span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto text-right pt-2">
+                <div class="glass-neon-soft rounded-2xl p-5 space-y-2 border border-sky-400/25">
+                    <h3 class="text-sm font-black text-sky-300 flex items-center gap-2">
+                        <span>✨</span>
+                        <span>لماذا العمل معي؟</span>
+                    </h3>
+                    <ul class="text-xs text-sky-100/90 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li>تواصل مباشر وسريع مع مدير الحساب دون وسطاء.</li>
+                        <li>نسب عمولة تنافسية وتصاعدية حسب نشاط قناتك.</li>
+                        <li>دعم فني متواصل لمساعدتك في زيادة التحويلات والأرباح.</li>
+                    </ul>
+                </div>
+                <div class="glass-neon-soft rounded-2xl p-5 space-y-2 border border-sky-400/25">
+                    <h3 class="text-sm font-black text-sky-300 flex items-center gap-2">
+                        <span>🎁</span>
+                        <span>إيه اللي هتحصل عليه؟</span>
+                    </h3>
+                    <ul class="text-xs text-sky-100/90 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li>بروموكود خاص باسم قناتك جاهز للترويج فوراً.</li>
+                        <li>مكتبة لافتات وتصاميم حصرية محدثة لكل المباريات والعروض.</li>
+                        <li>أداة مجانية لإضافة رمزك وتحميل الصور بجودة عالية خلال ثوانٍ.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-xl transition hover:scale-105">
+                    <span class="nudge-left inline-flex items-center gap-1 bg-white text-blue-700 rounded-full px-2 py-0.5 text-[11px] font-black shadow">
+                        <span class="ltr-brand">1X</span>
+                        <span>👈</span>
+                    </span>
+                    <span>راسلني مباشرة</span>
+                </a>
+                <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-sky-400/40 text-sky-100 font-extrabold text-sm shadow-xl transition hover:scale-105">
+                    <span class="nudge-left inline-flex items-center gap-1 bg-sky-500 text-white rounded-full px-2 py-0.5 text-[11px] font-black shadow">
+                        <span class="ltr-brand">1X</span>
+                        <span>👈</span>
+                    </span>
+                    <span>انضم للقناة الرسمية</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="max-w-[1480px] mx-auto px-4 md:px-8 pb-8">
+        <div class="glass-neon-soft rounded-2xl px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-200/80">
+            <div>© <span id="yearNow"></span> بوابة وكلاء <span class="ltr-brand font-bold text-sky-300">1XBET</span> — جميع الحقوق محفوظة</div>
+            <button onclick="openAdminLogin()" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-sky-400/25 text-sky-300 font-bold transition">
+                🔒 إدارة الموقع
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 5. PROMO CODE EDITOR MODAL                 -->
+    <!-- ========================================== -->
+    <div id="editorModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-neon w-full max-w-lg rounded-3xl p-5 space-y-4 relative">
+            <button onclick="closeEditor()" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white text-sm font-bold transition">
+                ✕
+            </button>
+            <h3 class="text-center text-sm md:text-base font-extrabold text-white pt-1">
+                أدخل الرمز الترويجي الخاص بك واحصل على لافتتك
+            </h3>
+            <div class="flex justify-center bg-[#040f20] rounded-2xl p-2 border border-sky-400/25">
+                <canvas id="editorCanvas" class="max-h-[280px] w-auto rounded-xl shadow-lg"></canvas>
+            </div>
+            <div class="space-y-3">
+                <input id="promoInput" type="text" placeholder="اكتب البروموكود هنا..." oninput="drawEditorCanvas()"
+                       class="w-full px-4 py-2.5 rounded-full bg-[#071630] border border-sky-400/40 text-white text-center font-extrabold text-sm focus:outline-none focus:border-sky-300 ltr-brand" />
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <select id="fontSelect" onchange="drawEditorCanvas()"
+                            class="flex-1 min-w-[140px] px-3 py-1.5 rounded-full bg-[#071630] border border-sky-400/35 text-white text-xs font-bold focus:outline-none focus:border-sky-300">
+                        <option value="Cairo">Cairo (الأساسي)</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Bebas Neue">Bebas Neue</option>
+                        <option value="Oswald">Oswald</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Orbitron">Orbitron</option>
+                        <option value="Anton">Anton</option>
+                        <option value="Roboto Slab">Roboto Slab</option>
+                    </select>
+                    <input id="textColorInput" type="hidden" value="#000000" />
+                    <div class="flex items-center gap-1.5 bg-white/5 px-2.5 py-1.5 rounded-full border border-sky-400/25">
+                        <span class="text-xs">🎨</span>
+                        <button type="button" onclick="setTextColor('#000000', this)" class="color-dot w-4 h-4 rounded-full bg-black border-2 border-sky-400 scale-110 transition" title="أسود"></button>
+                        <button type="button" onclick="setTextColor('#ffffff', this)" class="color-dot w-4 h-4 rounded-full bg-white border border-gray-400 transition" title="أبيض"></button>
+                        <button type="button" onclick="setTextColor('#ef4444', this)" class="color-dot w-4 h-4 rounded-full bg-red-500 transition" title="أحمر"></button>
+                        <button type="button" onclick="setTextColor('#facc15', this)" class="color-dot w-4 h-4 rounded-full bg-yellow-400 transition" title="أصفر"></button>
+                        <button type="button" onclick="setTextColor('#2563eb', this)" class="color-dot w-4 h-4 rounded-full bg-blue-600 transition" title="أزرق"></button>
+                        <button type="button" onclick="setTextColor('#16a34a', this)" class="color-dot w-4 h-4 rounded-full bg-green-600 transition" title="أخضر"></button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                    <button onclick="downloadBanner()" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs shadow-lg transition">
+                        تنزيل JPG
+                    </button>
+                    <a href="https://t.me/Dragon7740" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-sky-400/35 text-sky-200 text-center font-extrabold text-xs transition">
+                        تواصل مع المدير دراجون
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 6. MANAGER UPLOAD MODAL (إضافة لافتة)      -->
+    <!-- ========================================== -->
+    <div id="managerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-neon w-full max-w-md rounded-3xl p-6 space-y-4 relative">
+            <button onclick="closeManagerModal()" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white text-sm font-bold transition">
+                ✕
+            </button>
+            <h3 class="text-base font-extrabold text-white text-center pt-1">إضافة لافتة جديدة</h3>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-sky-200 font-bold mb-1">اسم اللافتة</label>
+                    <input id="newBannerTitle" type="text" placeholder="مثال: عرض الكازينو اليومي"
+                           class="w-full px-4 py-2 rounded-full bg-[#071630] border border-sky-400/35 text-white focus:outline-none focus:border-sky-300" />
+                </div>
+                <div>
+                    <label class="block text-sky-200 font-bold mb-1">القسم</label>
+                    <select id="newBannerCat"
+                            class="w-full px-4 py-2 rounded-full bg-[#071630] border border-sky-400/35 text-white focus:outline-none focus:border-sky-300">
+                        <option value="sports-bonuses">مكافآت الرياضة</option>
+                        <option value="sports-events">الأحداث الرياضية المهمة</option>
+                        <option value="casino">الكازينو والألعاب</option>
+                        <option value="vip">لافتات مميزة VIP</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sky-200 font-bold mb-1">صورة اللافتة</label>
+                    <label class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-2xl border-2 border-dashed border-sky-400/40 bg-[#071630]/60 hover:bg-[#071630] text-sky-200 font-bold cursor-pointer transition">
+                        <span id="uploadFileLabel">اضغط لاختيار صورة اللافتة من جهازك</span>
+                        <input id="newBannerFile" type="file" accept="image/*" class="hidden" onchange="previewNewBanner(this)" />
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sky-200 font-bold mb-1">الموضع الأفقي (%)</label>
+                        <input id="posXRange" type="range" min="10" max="90" value="50" class="w-full accent-sky-400" />
+                    </div>
+                    <div>
+                        <label class="block text-sky-200 font-bold mb-1">الموضع الرأسي (%)</label>
+                        <input id="posYRange" type="range" min="10" max="92" value="84" class="w-full accent-sky-400" />
+                    </div>
+                </div>
+                <p id="managerError" class="hidden text-xs font-bold text-red-400 text-center"></p>
+                <p id="managerSuccess" class="hidden text-xs font-bold text-emerald-400 text-center"></p>
+                <div class="flex items-center gap-2 pt-1">
+                    <button onclick="saveNewBanner(true)" class="flex-1 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow transition">
+                        حفظ وإضافة أخرى +
+                    </button>
+                    <button onclick="saveNewBanner(false)" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs shadow transition">
+                        حفظ وإغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 6.5 ADMIN LOGIN MODAL (دخول المدير)        -->
+    <!-- ========================================== -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-neon w-full max-w-xs rounded-3xl p-6 space-y-4 relative text-center">
+            <button onclick="closeAdminLogin()" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white text-sm font-bold transition">
+                ✕
+            </button>
+            <h3 class="text-base font-extrabold text-white pt-1">🔒 دخول المدير</h3>
+            <p class="text-xs text-sky-200/80">أدخل الرقم السري لإدارة اللافتات</p>
+            <input id="adminPinInput" type="password" inputmode="numeric" placeholder="****"
+                   onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                   class="w-full text-center tracking-widest px-4 py-2.5 rounded-full bg-[#071630] border border-sky-400/40 text-white font-extrabold text-sm focus:outline-none focus:border-sky-300" />
+            <p id="adminPinError" class="hidden text-xs font-bold text-red-400">الرقم السري غير صحيح!</p>
+            <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs shadow-lg transition">
+                دخول
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 7. APPLICATION SCRIPT                      -->
+    <!-- ========================================== -->
+    <script>
+        const yearNowEl = document.getElementById('yearNow');
+        if (yearNowEl) yearNowEl.textContent = new Date().getFullYear();
+
+        const STORAGE_KEY = 'dragon_1xbet_banners_v1';
+        const ADMIN_KEY = 'dragon_1xbet_admin_mode';
+        // غيّر الرقم السري هنا كما تحب (للدخول من الفوتر)
+        const ADMIN_PIN = '1234';
+
+        // الدخول التلقائي بدون باسورد عند فتح الرابط مع ?admin=dragon
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('admin') === 'dragon') {
+            sessionStorage.setItem(ADMIN_KEY, 'true');
+        }
+
+        // مفعّل حالياً لتتمكن من إضافة اللافتات مباشرة في المعاينة
+        let isAdmin = true;
+        let currentCategory = 'all';
+        let activeBanner = null;
+        let activeImageObj = null;
+        let pendingNewDataUrl = null;
+
+        function loadBanners() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function persistBanners(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                const errEl = document.getElementById('managerError');
+                if (errEl) {
+                    errEl.textContent = 'المساحة التخزينية في المتصفح ممتلئة، استخدم صور أصغر حجماً.';
+                    errEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        let banners = loadBanners();
+
+        function updateAdminUI() {
+            document.getElementById('adminAddBtn')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('exportAgentsBtn')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('adminLogoutBtn')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('emptyAddBtn')?.classList.toggle('hidden', !isAdmin);
+            renderBanners();
+        }
+
+        function openAdminLogin() {
+            if (isAdmin) {
+                openManagerModal();
+                return;
+            }
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminPinError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById('adminPinInput').value.trim();
+            if (val === ADMIN_PIN) {
+                isAdmin = true;
+                sessionStorage.setItem(ADMIN_KEY, 'true');
+                closeAdminLogin();
+                updateAdminUI();
+                openManagerModal();
+            } else {
+                document.getElementById('adminPinError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem(ADMIN_KEY);
+            updateAdminUI();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            renderBanners();
+        }
+
+        function getCategoryLabel(cat) {
+            switch (cat) {
+                case 'sports-bonuses': return 'مكافآت الرياضة';
+                case 'sports-events': return 'أحداث رياضية';
+                case 'casino': return 'كازينو وألعاب';
+                case 'vip': return 'لافتة مميزة VIP';
+                default: return 'عام';
+            }
+        }
+
+        function renderBanners() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const filtered = banners.filter(b => {
+                const matchCat = currentCategory === 'all' || b.category === currentCategory;
+                const matchSearch = !q || (b.title || '').toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            const grid = document.getElementById('bannersGrid');
+            const empty = document.getElementById('emptyState');
+            const countBadge = document.getElementById('countBadge');
+
+            if (countBadge) countBadge.textContent = `${filtered.length} لافتة`;
+            if (!grid || !empty) return;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(b => `
+                <div class="glass-neon-soft group rounded-2xl overflow-hidden hover:border-cyan-300/70 transition flex flex-col">
+                    <div class="relative aspect-square bg-[#061325]/60 overflow-hidden cursor-pointer" onclick="openEditor('${b.id}')">
+                        <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#071630]/85 text-sky-300 border border-sky-400/30">
+                            ${getCategoryLabel(b.category)}
+                        </span>
+                    </div>
+                    <div class="p-2.5 flex flex-col gap-1.5">
+                        <div class="text-xs font-bold text-white truncate" title="${b.title}">${b.title}</div>
+                        <div class="flex items-center gap-1.5 pt-1">
+                            <button onclick="openEditor('${b.id}')" class="flex-1 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold transition">
+                                تعديل وتحميل
+                            </button>
+                            ${isAdmin ? `
+                            <button onclick="deleteBanner('${b.id}')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-red-500 text-white text-xs transition" title="حذف">
+                                ✕
+                            </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openEditor(id) {
+            const b = banners.find(item => item.id === id);
+            if (!b) return;
+            activeBanner = b;
+            activeImageObj = new Image();
+            activeImageObj.crossOrigin = 'anonymous';
+            activeImageObj.onload = function () {
+                drawEditorCanvas();
+                document.getElementById('editorModal').classList.remove('hidden');
+            };
+            activeImageObj.src = b.image;
+        }
+
+        function closeEditor() {
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        function setTextColor(hex, btn) {
+            document.getElementById('textColorInput').value = hex;
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.remove('border-sky-400', 'scale-110', 'border-2');
+            });
+            if (btn) {
+                btn.classList.add('border-sky-400', 'scale-110', 'border-2');
+            }
+            drawEditorCanvas();
+        }
+
+        function drawEditorCanvas() {
+            const canvas = document.getElementById('editorCanvas');
+            if (!canvas || !activeImageObj || !activeBanner) return;
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = activeImageObj.naturalWidth || 800;
+            canvas.height = activeImageObj.naturalHeight || 800;
+            ctx.drawImage(activeImageObj, 0, 0, canvas.width, canvas.height);
+
+            const text = document.getElementById('promoInput').value.trim();
+            const color = document.getElementById('textColorInput').value || '#000000';
+            const font = document.getElementById('fontSelect').value || 'Cairo';
+
+            const cx = (activeBanner.posX / 100) * canvas.width;
+            const cy = (activeBanner.posY / 100) * canvas.height;
+
+            // Design: Compact glowing 1XBET Promo Code pill (Blue "PROMO CODE" label + White code area)
+            const displayText = text || 'PROMO';
+            const labelText = 'PROMO CODE';
+
+            const codeFontSize = Math.max(18, Math.round(canvas.width * 0.038));
+            const labelFontSize = Math.max(13, Math.round(canvas.width * 0.026));
+
+            ctx.font = `800 ${codeFontSize}px "${font}", "Cairo", sans-serif`;
+            const codeMetrics = ctx.measureText(displayText);
+
+            ctx.font = `800 ${labelFontSize}px "Montserrat", "Cairo", sans-serif`;
+            const labelMetrics = ctx.measureText(labelText);
+
+            const boxH = Math.max(canvas.height * 0.072, codeFontSize * 1.75);
+            const outerPad = Math.max(4, Math.round(boxH * 0.09));
+            const innerRadius = Math.max(8, Math.round(boxH * 0.22));
+            const outerRadius = innerRadius + outerPad;
+
+            const leftW = Math.max(canvas.width * 0.21, labelMetrics.width + canvas.width * 0.045);
+            const rightW = Math.max(canvas.width * 0.26, codeMetrics.width + canvas.width * 0.06);
+            const totalW = leftW + rightW + outerPad * 2;
+
+            const boxX = cx - totalW / 2;
+            const boxY = cy - boxH / 2;
+
+            // Outer glowing blue capsule
+            ctx.save();
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = Math.max(12, canvas.width * 0.025);
+            const grad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+            grad.addColorStop(0, '#0284c7');
+            grad.addColorStop(1, '#0056b3');
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = '#7dd3fc';
+            ctx.lineWidth = Math.max(1.5, canvas.width * 0.0028);
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, totalW, boxH, outerRadius);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Left label text: "PROMO CODE" (exact vertical center)
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${labelFontSize}px "Montserrat", "Cairo", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            const lm = ctx.measureText(labelText);
+            const labelOffsetY = (lm.actualBoundingBoxAscent - lm.actualBoundingBoxDescent) / 2;
+            ctx.fillText(labelText, boxX + outerPad + leftW / 2, boxY + boxH / 2 + labelOffsetY);
+            ctx.restore();
+
+            // Right white rounded box for the promo code
+            const whiteX = boxX + outerPad + leftW;
+            const whiteY = boxY + outerPad;
+            const whiteH = boxH - outerPad * 2;
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(whiteX, whiteY, rightW, whiteH, innerRadius);
+            ctx.fill();
+            ctx.restore();
+
+            // Promo code text centered EXACTLY inside the white area (preserves exact uppercase/lowercase)
+            ctx.save();
+            ctx.font = `800 ${codeFontSize}px "${font}", "Cairo", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            const cm = ctx.measureText(displayText);
+            const codeOffsetY = (cm.actualBoundingBoxAscent - cm.actualBoundingBoxDescent) / 2;
+            const textCenterY = whiteY + whiteH / 2 + codeOffsetY;
+            if (color.toLowerCase() === '#ffffff') {
+                // Small glowing black stroke for white text so it stands out clearly
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+                ctx.shadowBlur = Math.max(4, Math.round(codeFontSize * 0.18));
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = Math.max(2, Math.round(codeFontSize * 0.1));
+                ctx.lineJoin = 'round';
+                ctx.strokeText(displayText, whiteX + rightW / 2, textCenterY);
+            }
+            ctx.fillStyle = color;
+            ctx.fillText(displayText, whiteX + rightW / 2, textCenterY);
+            ctx.restore();
+        }
+
+        function downloadBanner() {
+            const canvas = document.getElementById('editorCanvas');
+            if (!canvas || !activeBanner) return;
+            const code = (document.getElementById('promoInput').value.trim() || '1XBET').replace(/[^a-zA-Z0-9_-]/g, '');
+            const link = document.createElement('a');
+            link.download = `${activeBanner.title || 'banner'}-${code}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+        }
+
+        function openManagerModal() {
+            if (!isAdmin) {
+                openAdminLogin();
+                return;
+            }
+            pendingNewDataUrl = null;
+            document.getElementById('newBannerTitle').value = '';
+            document.getElementById('newBannerFile').value = '';
+            document.getElementById('uploadFileLabel').textContent = 'اضغط لاختيار صورة اللافتة من جهازك';
+            document.getElementById('managerError').classList.add('hidden');
+            document.getElementById('managerSuccess')?.classList.add('hidden');
+            document.getElementById('managerModal').classList.remove('hidden');
+        }
+
+        function closeManagerModal() {
+            document.getElementById('managerModal').classList.add('hidden');
+        }
+
+        function saveNewBanner(keepOpen = false) {
+            if (!isAdmin) return;
+            const title = document.getElementById('newBannerTitle').value.trim() || 'لافتة ترويجية';
+            const category = document.getElementById('newBannerCat').value;
+            const posX = Number(document.getElementById('posXRange').value) || 50;
+            const posY = Number(document.getElementById('posYRange').value) || 84;
+            const errEl = document.getElementById('managerError');
+            const okEl = document.getElementById('managerSuccess');
+
+            errEl.classList.add('hidden');
+            okEl?.classList.add('hidden');
+
+            if (!pendingNewDataUrl) {
+                errEl.textContent = 'من فضلك اختر صورة اللافتة أولاً.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const newItem = {
+                id: 'b_' + Date.now(),
+                title,
+                category,
+                image: pendingNewDataUrl,
+                posX,
+                posY
+            };
+            banners.unshift(newItem);
+            persistBanners(banners);
+            renderBanners();
+
+            if (keepOpen) {
+                pendingNewDataUrl = null;
+                document.getElementById('newBannerTitle').value = '';
+                document.getElementById('newBannerFile').value = '';
+                document.getElementById('uploadFileLabel').textContent = 'اضغط لاختيار صورة اللافتة التالية';
+                if (okEl) {
+                    okEl.textContent = 'تمت إضافة اللافتة بنجاح! يمكنك الآن إضافة أخرى.';
+                    okEl.classList.remove('hidden');
+                }
+            } else {
+                closeManagerModal();
+            }
+        }
+
+        function previewNewBanner(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            document.getElementById('uploadFileLabel').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                pendingNewDataUrl = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteBanner(id) {
+            if (!isAdmin) return;
+            banners = banners.filter(b => b.id !== id);
+            persistBanners(banners);
+            renderBanners();
+        }
+
+        function exportAgentsVersion() {
+            if (!isAdmin) return;
+            // Get full HTML of current page
+            const docClone = document.documentElement.cloneNode(true);
+            // Remove admin-only UI elements from the exported copy
+            ['adminAddBtn', 'exportAgentsBtn', 'emptyAddBtn', 'managerModal', 'adminLoginModal'].forEach(id => {
+                const el = docClone.querySelector('#' + id);
+                if (el) el.remove();
+            });
+            // Remove footer "إدارة الموقع" button
+            const adminFooterBtn = docClone.querySelector('footer button[onclick="openAdminLogin()"]');
+            if (adminFooterBtn) adminFooterBtn.remove();
+
+            let htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            // Force isAdmin = false and embed current banners directly into the exported file
+            const safeBannersJson = JSON.stringify(banners).replace(/<\/script>/gi, '<\\/script>');
+            htmlStr = htmlStr.replace(
+                /let isAdmin = true;/,
+                'let isAdmin = false;'
+            );
+            htmlStr = htmlStr.replace(
+                /let banners = loadBanners\(\);/,
+                `let banners = ${safeBannersJson};`
+            );
+
+            const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '1xbet-agents.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initial render
+        updateAdminUI();
+    </script>
+</body>
+</html>
